@@ -11,10 +11,13 @@ function greet(name, options) {
 function parseArgs(argv) {
   let name;
   let greeting;
+  let version = false;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--shout') {
       continue;
+    } else if (arg === '--version') {
+      version = true;
     } else if (arg === '--greeting') {
       const next = argv[i + 1];
       if (next !== undefined && !next.startsWith('--')) {
@@ -27,14 +30,18 @@ function parseArgs(argv) {
       name = arg;
     }
   }
-  return { name, greeting };
+  return version ? { name, greeting, version } : { name, greeting };
 }
 
 if (require.main === module) {
   const argv = process.argv.slice(2);
-  const { name, greeting } = parseArgs(argv);
-  const shout = argv.includes('--shout');
-  console.log(greet(name, { greeting, shout }));
+  const { name, greeting, version } = parseArgs(argv);
+  if (version) {
+    console.log(require('./package.json').version);
+  } else {
+    const shout = argv.includes('--shout');
+    console.log(greet(name, { greeting, shout }));
+  }
 }
 
 module.exports = { greet, parseArgs };

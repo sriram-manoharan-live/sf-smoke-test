@@ -5,6 +5,7 @@ const assert = require('node:assert');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { greet, parseArgs } = require('../greet.js');
+const pkg = require('../package.json');
 
 const script = path.join(__dirname, '..', 'greet.js');
 const run = (...args) =>
@@ -114,4 +115,39 @@ test('node greet.js --greeting=Hi Ada prints Hi, Ada!', () => {
 
 test('node greet.js --greeting Hi --shout Ada prints HI, ADA!', () => {
   assert.strictEqual(run('--greeting', 'Hi', '--shout', 'Ada'), 'HI, ADA!\n');
+});
+
+const versionOutput = `${pkg.version}\n`;
+
+test('node greet.js --version prints the package.json version', () => {
+  assert.match(pkg.version, /^\d+\.\d+\.\d+/);
+  assert.strictEqual(run('--version'), versionOutput);
+});
+
+test('--version takes precedence over name and other flags', () => {
+  assert.strictEqual(run('Ada', '--version'), versionOutput);
+  assert.strictEqual(run('--version', 'Ada'), versionOutput);
+  assert.strictEqual(run('--version', '--shout'), versionOutput);
+  assert.strictEqual(run('--greeting', 'Hi', '--version', '--shout', 'Ada'), versionOutput);
+});
+
+test('--greeting --version prints the version', () => {
+  assert.strictEqual(run('--greeting', '--version'), versionOutput);
+  assert.deepStrictEqual(parseArgs(['--greeting', '--version']), {
+    name: undefined,
+    greeting: undefined,
+    version: true,
+  });
+});
+
+test('parseArgs reports version only when --version is present', () => {
+  assert.strictEqual(parseArgs(['--version']).version, true);
+  assert.strictEqual(parseArgs(['--version']).name, undefined);
+  assert.ok(!parseArgs(['Ada']).version);
+  assert.strictEqual(parseArgs(['Ada', '--version']).name, 'Ada');
+});
+
+test('existing behaviour is unchanged by --version support', () => {
+  assert.strictEqual(run('Ada', '--greeting', 'Hi', '--shout'), 'HI, ADA!\n');
+  assert.strictEqual(run(), 'Hello, world!\n');
 });
