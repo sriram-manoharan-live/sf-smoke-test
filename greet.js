@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 
-function greet(name, { shout = false } = {}) {
+function greet(name, options) {
   const greeting = `Hello, ${name || 'world'}!`;
-  return shout ? greeting.toUpperCase() : greeting;
+  return options?.shout ? greeting.toUpperCase() : greeting;
 }
 
 if (require.main === module) {

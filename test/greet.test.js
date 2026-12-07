@@ -34,6 +34,10 @@ test('greet(name, { shout: true }) upper-cases the greeting', () => {
   assert.strictEqual(greet('Ada', { shout: false }), 'Hello, Ada!');
 });
 
+test('greet(name, null) does not throw and does not shout', () => {
+  assert.strictEqual(greet('Ada', null), 'Hello, Ada!');
+});
+
 test('node greet.js Ada --shout prints HELLO, ADA!', () => {
   assert.strictEqual(run('Ada', '--shout'), 'HELLO, ADA!\n');
 });
