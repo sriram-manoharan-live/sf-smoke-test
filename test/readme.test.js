@@ -54,6 +54,12 @@ test('README Usage gives each flag a bullet with an example', () => {
 test('every README example runs and prints exactly the stated output', () => {
   const found = examples();
   assert.ok(found.length >= FLAGS.length, 'expected at least one example per flag');
+  const flagBullets = usageSection().match(/^- `--/gm) || [];
+  assert.strictEqual(found.length, flagBullets.length, 'every flag bullet must parse as an example');
+  for (const ex of found) {
+    const line = usageSection().split('\n').find((l) => l.includes(`\`node greet.js ${ex.command}\``));
+    assert.strictEqual((line.match(/`node greet\.js /g) || []).length, 1, `one example per bullet: ${line}`);
+  }
   for (const ex of found) {
     assert.ok(!/['"]/.test(ex.command), `example must be quote-free: ${ex.command}`);
   }
@@ -65,7 +71,7 @@ test('every README example runs and prints exactly the stated output', () => {
 
 test('FLAGS matches the flags greet.js actually handles', () => {
   const source = fs.readFileSync(script, 'utf8');
-  const cliFlags = new Set([...source.matchAll(/'(--[a-z][\w-]*)=?'/g)].map((m) => m[1]));
+  const cliFlags = new Set([...source.matchAll(/(['"`])(--[a-z][\w-]*)=?\1/g)].map((m) => m[2]));
   assert.deepStrictEqual([...cliFlags].sort(), [...FLAGS].sort());
 });
 

@@ -13,6 +13,9 @@ only `--greeting` and `--shout`.
     "`--flag` …, e.g. `node greet.js …` prints `…`." shape).
   - Add: ``- `--version` prints the version from package.json and exits, e.g. `node greet.js --version` prints `1.0.0`.``
   - Keep "Flags may come before or after the name."
+  - (Advisor) `--shout` example reordered to `node greet.js --shout Ada` so the README shows a
+    flag-before-name example; `--greeting` keeps the flag-after-name form.
+  - (Code review) Document `--greeting=<word>` and that `--version` ignores other arguments.
 - No change to `greet.js`.
 
 ## Files
