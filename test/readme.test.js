@@ -9,7 +9,7 @@ const pkg = require('../package.json');
 
 const root = path.join(__dirname, '..');
 const script = path.join(root, 'greet.js');
-const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
 
 const FLAGS = ['--greeting', '--shout', '--version'];
 
@@ -58,9 +58,17 @@ test('every README example runs and prints exactly the stated output', () => {
   assert.ok(found.length >= FLAGS.length, 'expected at least one example per flag');
   for (const ex of found) {
     assert.ok(!/['"]/.test(ex.command), `example must be quote-free: ${ex.command}`);
+  }
+  for (const ex of found) {
     const stdout = execFileSync(process.execPath, [script, ...ex.args], { encoding: 'utf8' });
     assert.strictEqual(stdout, `${ex.output}\n`, `node greet.js ${ex.command}`);
   }
+});
+
+test('FLAGS matches the flags greet.js actually handles', () => {
+  const source = fs.readFileSync(script, 'utf8');
+  const cliFlags = new Set([...source.matchAll(/'(--[a-z][\w-]*)=?'/g)].map((m) => m[1]));
+  assert.deepStrictEqual([...cliFlags].sort(), [...FLAGS].sort());
 });
 
 test('README --version example output matches package.json', () => {
