@@ -11,7 +11,11 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--greeting') {
-      greeting = argv[++i];
+      const next = argv[i + 1];
+      if (next !== undefined && !next.startsWith('--')) {
+        greeting = next;
+        i++;
+      }
     } else if (arg.startsWith('--greeting=')) {
       greeting = arg.slice('--greeting='.length);
     } else if (name === undefined) {

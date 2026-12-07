@@ -47,6 +47,12 @@ test('parseArgs: --greeting without a value falls back to Hello', () => {
   assert.strictEqual(greet(parsed.name, parsed.greeting), 'Hello, Ada!');
 });
 
+test('parseArgs: --greeting does not consume a following option as its value', () => {
+  assert.deepStrictEqual(parseArgs(['Ada', '--greeting', '--greeting=Hi']), { name: 'Ada', greeting: 'Hi' });
+  assert.deepStrictEqual(parseArgs(['--greeting', '--foo']), { name: '--foo', greeting: undefined });
+  assert.strictEqual(run('Ada', '--greeting', '--greeting=Hi'), 'Hi, Ada!\n');
+});
+
 test('parseArgs: empty --greeting= falls back to Hello; last --greeting wins', () => {
   const empty = parseArgs(['--greeting=', 'Ada']);
   assert.deepStrictEqual(empty, { name: 'Ada', greeting: '' });
