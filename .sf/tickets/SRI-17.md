@@ -12,7 +12,7 @@ No dependencies. Builds on SRI-5's `greet.js` (merged in c402b76).
 
 ## Approach
 
-- Extend the pure function: `greet(name, greeting = 'Hello')` returns
+- Extend the pure function: `greet(name, greeting)` returns
   `` `${greeting || 'Hello'}, ${name || 'world'}!` ``. Existing calls `greet(name)` are unaffected.
 - Add a small exported `parseArgs(argv)` in `greet.js` that walks argv and returns
   `{ name, greeting }`:

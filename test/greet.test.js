@@ -57,3 +57,7 @@ test('node greet.js --greeting Hey prints Hey, world!', () => {
 test('node greet.js --greeting Hi Ada prints Hi, Ada!', () => {
   assert.strictEqual(run('--greeting', 'Hi', 'Ada'), 'Hi, Ada!\n');
 });
+
+test('node greet.js --greeting=Hi Ada prints Hi, Ada!', () => {
+  assert.strictEqual(run('--greeting=Hi', 'Ada'), 'Hi, Ada!\n');
+});
