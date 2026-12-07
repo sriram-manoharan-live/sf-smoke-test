@@ -41,11 +41,9 @@ test('README Usage synopsis covers every flag', () => {
   assert.ok(synopsis.includes('[--version]'));
 });
 
-test('README Usage mentions each flag and gives it a bullet with an example', () => {
-  const usage = usageSection();
+test('README Usage gives each flag a bullet with an example', () => {
   const found = examples();
   for (const flag of FLAGS) {
-    assert.ok(usage.includes(flag), `Usage must mention ${flag}`);
     assert.ok(
       found.some((ex) => ex.flag === flag && ex.args.includes(flag)),
       `Usage must have a bullet for ${flag} with an example using it`
