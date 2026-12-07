@@ -119,7 +119,7 @@ test('node greet.js --greeting Hi --shout Ada prints HI, ADA!', () => {
 const pkg = require('../package.json');
 
 test('node greet.js --version prints the package.json version', () => {
-  assert.strictEqual(pkg.version, '1.0.0');
+  assert.match(pkg.version, /^\d+\.\d+\.\d+/);
   assert.strictEqual(run('--version'), `${pkg.version}\n`);
 });
 

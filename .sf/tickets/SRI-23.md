@@ -9,7 +9,7 @@ CLI computes `shout` via `argv.includes('--shout')`.
 
 - `parseArgs`: add a `--version` branch in the loop, **before** the name fallback, setting
   `version = true` (`continue`, never consumed as a name). Return `{ name, greeting }` plus
-  `version: true` only when the flag was seen (`...(version && { version: true })`), so every
+  `version: true` only when the flag was seen (`version ? { name, greeting, version } : { name, greeting }`), so every
   existing `deepStrictEqual(parseArgs(...), { name, greeting })` assertion stays valid unchanged
   and `parseArgs(['Ada']).version` is `undefined` (falsy, per AC).
 - `--greeting --version`: the existing `--greeting` branch already refuses a `--`-prefixed next
@@ -30,8 +30,8 @@ CLI computes `shout` via `argv.includes('--shout')`.
 
 - `const pkg = require('../package.json')`.
 - CLI: `run('--version') === pkg.version + '\n'` (AC1, AC4 — derived from package.json, not
-  the literal `1.0.0`); also assert `pkg.version === '1.0.0'` once as a sanity check of AC1's
-  "currently 1.0.0". Exit code 0 is implied by `execFileSync` not throwing.
+  the literal `1.0.0`); also assert `pkg.version` looks like semver (not pinned to `1.0.0`, so
+  a version bump doesn't break the test). Exit code 0 is implied by `execFileSync` not throwing.
 - CLI: `run('Ada', '--version')`, `run('--version', '--shout')`, `run('--version', 'Ada')`
   → `pkg.version + '\n'` (AC2, precedence regardless of position).
 - CLI: `run('--greeting', '--version')` → `pkg.version + '\n'` (AC3).
