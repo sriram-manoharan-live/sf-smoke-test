@@ -26,3 +26,20 @@ test('node greet.js Ada prints Hello, Ada!', () => {
 test('node greet.js prints Hello, world!', () => {
   assert.strictEqual(run(), 'Hello, world!\n');
 });
+
+test('greet(name, { shout: true }) upper-cases the greeting', () => {
+  assert.strictEqual(greet('Ada', { shout: true }), 'HELLO, ADA!');
+  assert.strictEqual(greet(undefined, { shout: true }), 'HELLO, WORLD!');
+});
+
+test('node greet.js Ada --shout prints HELLO, ADA!', () => {
+  assert.strictEqual(run('Ada', '--shout'), 'HELLO, ADA!\n');
+});
+
+test('node greet.js --shout Ada prints HELLO, ADA! (flag before name)', () => {
+  assert.strictEqual(run('--shout', 'Ada'), 'HELLO, ADA!\n');
+});
+
+test('node greet.js --shout prints HELLO, WORLD!', () => {
+  assert.strictEqual(run('--shout'), 'HELLO, WORLD!\n');
+});

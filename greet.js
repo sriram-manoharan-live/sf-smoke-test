@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 'use strict';
 
-function greet(name) {
-  return `Hello, ${name || 'world'}!`;
+function greet(name, { shout = false } = {}) {
+  const greeting = `Hello, ${name || 'world'}!`;
+  return shout ? greeting.toUpperCase() : greeting;
 }
 
 if (require.main === module) {
-  console.log(greet(process.argv[2]));
+  const args = process.argv.slice(2);
+  const shout = args.includes('--shout');
+  const name = args.find((a) => a !== '--shout');
+  console.log(greet(name, { shout }));
 }
 
 module.exports = { greet };
