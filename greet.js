@@ -38,10 +38,10 @@ if (require.main === module) {
   const { name, greeting, version } = parseArgs(argv);
   if (version) {
     console.log(require('./package.json').version);
-    return;
+  } else {
+    const shout = argv.includes('--shout');
+    console.log(greet(name, { greeting, shout }));
   }
-  const shout = argv.includes('--shout');
-  console.log(greet(name, { greeting, shout }));
 }
 
 module.exports = { greet, parseArgs };

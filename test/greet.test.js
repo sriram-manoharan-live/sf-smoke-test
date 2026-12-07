@@ -5,6 +5,7 @@ const assert = require('node:assert');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { greet, parseArgs } = require('../greet.js');
+const pkg = require('../package.json');
 
 const script = path.join(__dirname, '..', 'greet.js');
 const run = (...args) =>
@@ -116,22 +117,22 @@ test('node greet.js --greeting Hi --shout Ada prints HI, ADA!', () => {
   assert.strictEqual(run('--greeting', 'Hi', '--shout', 'Ada'), 'HI, ADA!\n');
 });
 
-const pkg = require('../package.json');
+const versionOutput = `${pkg.version}\n`;
 
 test('node greet.js --version prints the package.json version', () => {
   assert.match(pkg.version, /^\d+\.\d+\.\d+/);
-  assert.strictEqual(run('--version'), `${pkg.version}\n`);
+  assert.strictEqual(run('--version'), versionOutput);
 });
 
 test('--version takes precedence over name and other flags', () => {
-  assert.strictEqual(run('Ada', '--version'), `${pkg.version}\n`);
-  assert.strictEqual(run('--version', 'Ada'), `${pkg.version}\n`);
-  assert.strictEqual(run('--version', '--shout'), `${pkg.version}\n`);
-  assert.strictEqual(run('--greeting', 'Hi', '--version', '--shout', 'Ada'), `${pkg.version}\n`);
+  assert.strictEqual(run('Ada', '--version'), versionOutput);
+  assert.strictEqual(run('--version', 'Ada'), versionOutput);
+  assert.strictEqual(run('--version', '--shout'), versionOutput);
+  assert.strictEqual(run('--greeting', 'Hi', '--version', '--shout', 'Ada'), versionOutput);
 });
 
 test('--greeting --version prints the version', () => {
-  assert.strictEqual(run('--greeting', '--version'), `${pkg.version}\n`);
+  assert.strictEqual(run('--greeting', '--version'), versionOutput);
   assert.deepStrictEqual(parseArgs(['--greeting', '--version']), {
     name: undefined,
     greeting: undefined,
