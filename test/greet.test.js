@@ -27,10 +27,41 @@ test('node greet.js prints Hello, world!', () => {
   assert.strictEqual(run(), 'Hello, world!\n');
 });
 
+test('greet(name, { shout: true }) upper-cases the greeting', () => {
+  assert.strictEqual(greet('Ada', { shout: true }), 'HELLO, ADA!');
+  assert.strictEqual(greet(undefined, { shout: true }), 'HELLO, WORLD!');
+  assert.strictEqual(greet('Ada', {}), 'Hello, Ada!');
+  assert.strictEqual(greet('Ada', { shout: false }), 'Hello, Ada!');
+});
+
+test('greet(name, null) does not throw and does not shout', () => {
+  assert.strictEqual(greet('Ada', null), 'Hello, Ada!');
+});
+
+test('node greet.js Ada --shout prints HELLO, ADA!', () => {
+  assert.strictEqual(run('Ada', '--shout'), 'HELLO, ADA!\n');
+});
+
+test('node greet.js --shout Ada prints HELLO, ADA! (flag before name)', () => {
+  assert.strictEqual(run('--shout', 'Ada'), 'HELLO, ADA!\n');
+});
+
+test('node greet.js --shout prints HELLO, WORLD!', () => {
+  assert.strictEqual(run('--shout'), 'HELLO, WORLD!\n');
+});
+
+test('node greet.js --shout Ada --shout prints HELLO, ADA! (repeated flag)', () => {
+  assert.strictEqual(run('--shout', 'Ada', '--shout'), 'HELLO, ADA!\n');
+});
+
 test('greet(name, greeting) replaces Hello', () => {
   assert.strictEqual(greet('Ada', 'Hi'), 'Hi, Ada!');
   assert.strictEqual(greet(undefined, 'Hey'), 'Hey, world!');
   assert.strictEqual(greet('Ada', ''), 'Hello, Ada!');
+});
+
+test('greet(name, { greeting, shout }) combines both options', () => {
+  assert.strictEqual(greet('Ada', { greeting: 'Hi', shout: true }), 'HI, ADA!');
 });
 
 test('parseArgs handles name and --greeting in any order', () => {
@@ -39,6 +70,11 @@ test('parseArgs handles name and --greeting in any order', () => {
   assert.deepStrictEqual(parseArgs(['Ada', '--greeting', 'Hi']), { name: 'Ada', greeting: 'Hi' });
   assert.deepStrictEqual(parseArgs(['--greeting', 'Hi', 'Ada']), { name: 'Ada', greeting: 'Hi' });
   assert.deepStrictEqual(parseArgs(['--greeting=Hi', 'Ada']), { name: 'Ada', greeting: 'Hi' });
+});
+
+test('parseArgs ignores --shout when finding the name', () => {
+  assert.deepStrictEqual(parseArgs(['--shout', 'Ada']), { name: 'Ada', greeting: undefined });
+  assert.deepStrictEqual(parseArgs(['Ada', '--shout']), { name: 'Ada', greeting: undefined });
 });
 
 test('parseArgs: --greeting without a value falls back to Hello', () => {
@@ -74,4 +110,8 @@ test('node greet.js --greeting Hi Ada prints Hi, Ada!', () => {
 
 test('node greet.js --greeting=Hi Ada prints Hi, Ada!', () => {
   assert.strictEqual(run('--greeting=Hi', 'Ada'), 'Hi, Ada!\n');
+});
+
+test('node greet.js --greeting Hi --shout Ada prints HI, ADA!', () => {
+  assert.strictEqual(run('--greeting', 'Hi', '--shout', 'Ada'), 'HI, ADA!\n');
 });
