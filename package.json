@@ -4,9 +4,6 @@
   "private": true,
   "description": "Live end-to-end smoke test for the Software Factory: a tiny Node CLI.",
   "main": "greet.js",
-  "bin": {
-    "greet": "greet.js"
-  },
   "scripts": {
     "test": "node --test"
   },

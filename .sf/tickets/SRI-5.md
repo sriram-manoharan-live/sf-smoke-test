@@ -27,7 +27,9 @@ No dependencies; repo is bootstrap-only (README, CLAUDE.md, .gitignore). Node v2
 
 ## Risks
 
-- `node --test` discovery differs across Node versions; if needed, pass the path
-  explicitly (`node --test test/`). Keep `engines` at >=18.
+- `node --test` discovery differs across Node versions, but plain `node --test` finds
+  `test/*.test.js` on 18–23. Do not use `node --test test/` (Node 21+ treats it as a file and
+  fails); if an explicit path is ever needed, use `node --test test/greet.test.js`.
+  Keep `engines` at >=18.
 - Empty-string argument (`node greet.js ""`): treat as no name → `Hello, world!` (not in AC;
   harmless default).
