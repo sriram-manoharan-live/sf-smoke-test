@@ -1,0 +1,39 @@
+{
+  "projectId": "local-sf-smoke",
+  "summary": "Replan 1: add a --version flag to greet.js that prints the version from package.json, then bring the README Usage section up to date so it documents greet.js and every flag, including --version.",
+  "tickets": [
+    {
+      "key": "version-flag",
+      "title": "SF smoke: --version flag",
+      "description": "Add a `--version` flag to greet.js that prints the `version` field of package.json (read via require('./package.json'), never hard-coded) and exits 0 without printing a greeting. Extend parseArgs to return a `version: true` field when `--version` is present (alongside name/greeting), and have the CLI check it first. `--version` takes precedence over all other arguments, is never treated as the name, and is not consumed as the value of `--greeting` (`--greeting --version` prints the version). Extend the existing tests in test/greet.test.js.",
+      "acceptance": [
+        "`node greet.js --version` prints exactly the package.json version (currently `1.0.0`) followed by a newline, and exits with code 0",
+        "`node greet.js Ada --version` and `node greet.js --version --shout` print only the version, with no greeting",
+        "`node greet.js --greeting --version` prints only the version; parseArgs(['--version']).version === true and parseArgs(['Ada']).version is falsy",
+        "The version is read from package.json at runtime: a test asserts the CLI output equals require('./package.json').version",
+        "Existing behaviour is unchanged: `node greet.js Ada --greeting Hi --shout` still prints `HI, ADA!` and `node greet.js` still prints `Hello, world!`",
+        "`npm test` passes, with new tests covering --version"
+      ],
+      "estimate": 1,
+      "labels": [],
+      "dependsOn": []
+    },
+    {
+      "key": "readme-usage",
+      "title": "SF smoke: README Usage documents every greet.js flag",
+      "description": "README.md already has a `## Usage` section covering `--greeting` and `--shout`; update it to also document `--version`, so it covers greet.js and all of its flags. Keep the synopsis line and give each flag a one-line description with an example command and its exact output (the --version example output must match package.json). Add tests that keep the README in sync with the CLI.",
+      "acceptance": [
+        "README.md has a `## Usage` section whose synopsis line is `node greet.js [name] [--greeting <word>] [--shout] [--version]` (or equivalent covering all three flags)",
+        "Each of `--greeting`, `--shout` and `--version` has a bullet with an example command, and running each example produces exactly the output stated in the README",
+        "A test in test/ asserts that each of a hard-coded list of flags (--greeting, --shout, --version) appears in the README Usage section",
+        "A test extracts each example command and its stated output from the README Usage bullets, runs it, and asserts stdout matches",
+        "`npm test` passes"
+      ],
+      "estimate": 1,
+      "labels": [],
+      "dependsOn": [
+        "version-flag"
+      ]
+    }
+  ]
+}
