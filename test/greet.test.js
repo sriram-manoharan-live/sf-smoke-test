@@ -42,8 +42,16 @@ test('parseArgs handles name and --greeting in any order', () => {
 });
 
 test('parseArgs: --greeting without a value falls back to Hello', () => {
-  const { name, greeting } = parseArgs(['Ada', '--greeting']);
-  assert.strictEqual(greet(name, greeting), 'Hello, Ada!');
+  const parsed = parseArgs(['Ada', '--greeting']);
+  assert.deepStrictEqual(parsed, { name: 'Ada', greeting: undefined });
+  assert.strictEqual(greet(parsed.name, parsed.greeting), 'Hello, Ada!');
+});
+
+test('parseArgs: empty --greeting= falls back to Hello; last --greeting wins', () => {
+  const empty = parseArgs(['--greeting=', 'Ada']);
+  assert.deepStrictEqual(empty, { name: 'Ada', greeting: '' });
+  assert.strictEqual(greet(empty.name, empty.greeting), 'Hello, Ada!');
+  assert.deepStrictEqual(parseArgs(['--greeting', 'Hi', '--greeting=Hey', 'Ada']), { name: 'Ada', greeting: 'Hey' });
 });
 
 test('node greet.js Ada --greeting Hi prints Hi, Ada!', () => {
