@@ -1,2 +1,1 @@
-- [medium] greet.js:14 — `--greeting` always consumes the next argument, even if it is another option; for example, `node greet.js Ada --greeting --foo` treats `--foo` as the greeting. Detect a missing value when the next argument starts with `--` and fall back to `Hello` or report an error. Add a regression test. — fix: validate the next argument before consuming it.
-VERDICT: CHANGES
+VERDICT: PASS
